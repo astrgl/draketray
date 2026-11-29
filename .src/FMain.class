@@ -62,10 +62,11 @@ Public Sub Form_Open()
  $hProcess = Exec ["bash", "--noediting"] For Input Output As "Process"
  
  'MODULO PER EVITARE L'AVVIO DI PIÙ ISTANZE DEL PROGRAMMA************************************
- Dim $LOCK As String
- Dim $LOCKVAL As Integer
-  
-  Shell "ps aux | grep gbr3 | grep -w draketray.gambas | wc -l" Wait To $LOCK 
+  Dim $LOCK As String
+  Dim $LOCKVAL As Integer
+  Dim $COMMAND As String
+  $COMMAND = "ps aux | grep gbr3 | grep -w draketray.gambas | wc -l"
+  Shell $COMMAND Wait To $LOCK 
   $LOCKVAL = CInteger(Val(Right(Left($LOCK))))
   If $LOCKVAL > 2 Then
     Quit 
@@ -346,9 +347,7 @@ Public Sub Form_LostFocus()
 End 
 
 Private Sub DNFDRAKE()
-  Exec ["/usr/bin/dnfdrake"]
-  'Shell "pkexec env DISPLAY=$DISPLAY XAUTHORITY=$XAUTHORITY /usr/bin/dnfdrake.gambas"
-  'Shell ("/usr/bin/dnfdrake.gambas")
+  Shell "pkexec /usr/bin/dnfdrake"
   TXTMESSAGE.Text = "System Updated!"
   ' TrayIcon1.Icon = Picture.Load($PATHICONS & "draketray.svg")
   TrayIcon1.Icon = Picture.Load($PATHICONS & "draketray.png")
