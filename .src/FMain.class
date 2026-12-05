@@ -51,7 +51,7 @@ Private Extern g_object_unref(gobject As Pointer)
 'APERTURA PROGRAMMA E COMANDI ESEGUITI*******************************************************
 
 Public Sub Form_Open()
-  
+  Me.Icon = Picture.Load("draketray.svg")   
   RESOLUTION
  'parole chiave
  Dim flKEY As File  
@@ -347,7 +347,7 @@ Public Sub Form_LostFocus()
 End 
 
 Private Sub DNFDRAKE()
-  Shell "pkexec /usr/bin/dnfdrake"
+  Shell "dnfdrake"
   TXTMESSAGE.Text = "System Updated!"
   ' TrayIcon1.Icon = Picture.Load($PATHICONS & "draketray.svg")
   TrayIcon1.Icon = Picture.Load($PATHICONS & "draketray.png")
@@ -694,4 +694,10 @@ Public Sub LBLBACKGROUND_DblClick()
 End
 Public Sub LBLBACKGROUND_Menu()
   MAGICVIEW
+End
+
+Public Sub LBLBACKGROUND_MouseDown()
+
+  
+
 End

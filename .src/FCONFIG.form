@@ -2,7 +2,6 @@
 
 { Form Form
   MoveScaled(0,0,34,31)
-  Icon = Picture["ICONS-EXTRA/draketray.png"]
   { BORDERCHKAUTOSTART Label
     MoveScaled(1,14,31.4286,4)
     Border = Border.Plain
@@ -47,7 +46,7 @@
   { CMBTHEMES ComboBox
     MoveScaled(12.8571,20.2857,18.5714,3.5714)
     Background = Color.Transparent
-    List = [("Oxygen"), ("Breeze"), ("Breeze Dark")]
     Border = False
+    List = [("Oxygen"), ("Breeze"), ("Breeze Dark")]
   }
 }

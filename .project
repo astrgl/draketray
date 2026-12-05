@@ -2,11 +2,11 @@
 Title=DrakeTray
 Startup=FMain
 Icon=draketray.png
-Version=3.12.2
+Version=3.12.3
+Component=gb.dbus
 Component=gb.image
 Component=gb.qt6
 Component=gb.form
-Component=gb.dbus
 Component=gb.gui.trayicon
 Description="DrakeTray is a tray updates notifier for DnfDrake and Flatdrake"
 Authors="Mauro Carbini (aka Astragalo) mauro.carbini@gmail.com"

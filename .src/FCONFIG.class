@@ -1,6 +1,7 @@
 ' Gambas class file
 
 Public Sub Form_Open()
+ Me.Icon = Picture.Load("draketray.svg")   
  FMain.$CONFIG = Val(File.Load(User.Home &/ "/.config/draketray/config"))
   If FMain.$CONFIG = 0 Then
      CHKDNFDRAKE.Value = False
